@@ -83,7 +83,7 @@
             
             // Change profile image
             document.getElementById('profileImage').innerHTML = `<img
-                  src="src/image/image1.jpg"
+                  src="image/image1.jpg"
                   alt="Tui buồn lắm đó nha"
                   class="w-full h-full object-cover object-[30%] rounded-full scale-125 filter brightness-110 contrast-105 saturate-125"
                 />`;
@@ -99,7 +99,7 @@
             
             // Change meme image
             document.getElementById('memeImage').innerHTML = `<img
-                  src="src/image/memecuoi.jpg"
+                  src="image/memecuoi.jpg"
                   alt="Suy nghĩ lại đi mờ 🥺"
                   class="w-full h-full object-cover object-[10%] rounded-full scale-125 filter brightness-110 contrast-105 saturate-125"
                 />`;
@@ -115,7 +115,7 @@
             
             // Change profile image
             document.getElementById('profileImage').innerHTML = `<img
-                  src="src/image/memelaunuocmat.jpg"
+                  src="image/memelaunuocmat.jpg"
                   alt="Tui buồn lắm đó nha"
                   class="w-full h-full object-cover object-[10%] rounded-full scale-125 filter brightness-110 contrast-105 saturate-125"
                 />`;
@@ -131,7 +131,7 @@
             
             // Change meme image
             document.getElementById('memeImage').innerHTML = `<img
-                  src="src/image/memengamchan.jpg"
+                  src="image/memengamchan.jpg"
                   alt="Suy nghĩ lại đi mờ 🥺"
                   class="w-full h-full object-cover object-[10%] rounded-full scale-125 filter brightness-110 contrast-105 saturate-125"
                 />`;
@@ -146,7 +146,7 @@
             
             // Change profile image
             document.getElementById('profileImage').innerHTML = `<img
-                  src="src/image/memenhatban.jpg"
+                  src="image/memenhatban.jpg"
                   alt="Thôi thôi đừng cản"
                   class="w-full h-full object-cover object-center scale-100 rounded-full  filter brightness-110 contrast-105 saturate-125"
                 />`;
@@ -162,7 +162,7 @@
             
             // Change meme image
             document.getElementById('memeImage').innerHTML = `<img
-                  src="src/image/memelike.jpg"
+                  src="image/memelike.jpg"
                   alt="Tui buồn lắm đó nha"
                   class="w-full h-full object-cover object-[10%] rounded-full scale-125 filter brightness-110 contrast-105 saturate-125"
                 />`;
@@ -177,7 +177,7 @@
             
             // Change profile image
             document.getElementById('profileImage').innerHTML = `<img
-                  src="src/image/cheemskhoc.jpg"
+                  src="image/cheemskhoc.jpg"
                   alt="Thôi thôi đừng cản"
                   class="w-full h-full object-cover object-center scale-100 rounded-full  filter brightness-110 contrast-105 saturate-125"
                 />`;
@@ -194,7 +194,7 @@
             //<p class="mt-2">Tớ hiểu mà, cảm ơn cậu đã thành thật với tớ! 💙</p>
             // Change meme image
             document.getElementById('memeImage').innerHTML = `<img
-                  src="src/image/memeuongruou.jpg"
+                  src="image/memeuongruou.jpg"
                   alt="Tui buồn lắm đó nha"
                   class="w-full h-full object-cover object-[10%] rounded-full scale-125 filter brightness-110 contrast-105 saturate-125"
                 />`;
