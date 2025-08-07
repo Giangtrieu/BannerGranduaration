@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiệp Mời Tốt Nghiệp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script src="/src/scripts/main.js"></script>
+  </head>
+  <body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+    <!-- Name Input Popup -->
+    <div
+      id="namePopup"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+    >
+      <div
+        class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 card-shadow bounce-in"
+      >
+        <form onsubmit="handleSubmit(event)">
+          <div class="text-center">
+            <div class="text-6xl mb-4">🎓</div>
+            <h2
+              class="text-2xl font-bold text-gray-800 mb-4"
+              style="font-family: 'Poppins', sans-serif"
+            >
+              Chào mừng bạn!
+            </h2>
+            <p class="text-gray-600 mb-6">
+              Hãy cho<strong>Tớ</strong> biết tên của <strong>Cậu</strong> để tớ
+              có thể gửi lời mời trân trong nhất!
+              <!-- &#10084; -->
+            </p>
+            <input
+              type="text"
+              id="guestName"
+              placeholder="Nhập tên của bạn..."
+              class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:border-purple-500 focus:outline-none mb-6 text-center"
+              style="font-family: 'Poppins', sans-serif"
+            />
+            <button
+              class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-lg font-semibold hover:from-purple-600 hover:to-pink-600 transition-all duration-300 transform hover:scale-105"
+            >
+              Xác nhận
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main Invitation Card -->
+    <div id="invitationCard" class="hidden max-w-2xl w-full">
+      <div class="bg-white rounded-3xl card-shadow overflow-hidden">
+        <!-- Header -->
+        <div
+          class="bg-gradient-to-r from-purple-100 to-pink-50 p-8 text-center"
+        >
+          <h1
+            class="text-4xl font-bold mb-2"
+            style="color: #ff9900; font-family: 'Dancing Script', cursive"
+          >
+            🎓 Lễ Tốt Nghiệp Đại Học 🎓
+          </h1>
+          <p class="text-lg opacity-90" id="personalGreeting"></p>
+        </div>
+
+        <!-- Main Content -->
+        <div
+          class="bg-gradient-to-r from-purple-50 to-pink-1O0 p-8 text-center"
+        >
+          <!-- Profile Image -->
+          <div class="relative mb-6">
+            <div class="w-80 h-80 mx-auto rounded-full overflow-hidden">
+              <div
+                id="profileImage"
+                class="w-full h-full rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white text-4xl font-bold"
+              >
+                <img
+                  src="/src/image/totnghiep.jpg"
+                  alt="Profile Image"
+                  class="w-full h-full object-cover object-[30%_20%] rounded-full scale-150 filter brightness-110 contrast-105 saturate-125"
+                />
+              </div>
+            </div>
+            <div class="absolute -top-2 -right-2 text-3xl animate-bounce">
+              🌟
+            </div>
+            <div
+              class="absolute -bottom-2 -left-2 text-3xl animate-bounce"
+              style="animation-delay: 0.5s"
+            >
+              ✨
+            </div>
+          </div>
+
+          <!-- Event Details -->
+          <div class="mb-8 space-y-4">
+            <div
+              class="bg-gradient-to-r from-blue-200 to-purple-100 rounded-xl p-4"
+            >
+              <h3
+                class="text-2xl font-semibold text-gray-800 mb-3"
+                style="font-family: 'Poppins', sans-serif"
+              >
+                Chi Tiết Sự Kiện
+              </h3>
+              <div class="space-y-2 text-gray-700">
+                <p>
+                  <span class="font-semibold">📅 Thời gian:</span> 10:00 AM - 19
+                  Tháng 08, 2025
+                </p>
+                <p>
+                  <span class="font-semibold">📍 Địa điểm:</span> Hội trường Đại
+                  học Công nghiệp Hà Nội
+                </p>
+                <p>
+                  <span class="font-semibold">🎯 Sự kiện:</span> Lễ Trao Bằng
+                  Tốt Nghiệp
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative Elements -->
+          <div class="flex justify-center space-x-4 mb-6">
+            <span class="text-3xl">🎊</span>
+            <span class="text-3xl">🎉</span>
+            <span class="text-3xl">🎈</span>
+            <span class="text-3xl">🎁</span>
+            <span class="text-3xl">🎊</span>
+          </div>
+
+          <!-- Question and Response Area -->
+          <div id="questionSection" class="mb-6">
+            <h3
+              class="text-2xl font-semibold text-gray-800 mb-4"
+              style="font-family: 'Dancing Script', cursive"
+            >
+              Bạn sẽ tới dự lễ tốt nghiệp tôi chứ? 🤗
+            </h3>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <button
+                onclick="respondYes()"
+                class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105"
+              >
+                ✅ Tôi sẽ tới dự
+              </button>
+              <button
+                onclick="respondUnsure()"
+                class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105"
+              >
+                🤔 Tôi không chắc chắn
+              </button>
+            </div>
+          </div>
+
+          <!-- Response Message Area -->
+          <div id="responseArea" class="hidden">
+            <div id="responseMessage" class="text-lg mb-6 p-4 rounded-xl"></div>
+            <div id="memeArea" class="mb-6">
+              <div
+                class="w-24 h-24 mx-auto bg-gray-200 rounded-lg flex items-center justify-center text-4xl"
+                id="memeImage"
+              >
+                😊
+              </div>
+              <!-- <p class="text-sm text-gray-500 mt-2">Chỗ để chèn ảnh meme</p> -->
+            </div>
+            <div
+              id="secondaryButtons"
+              class="hidden flex flex-col sm:flex-row gap-4 justify-center"
+            >
+              <button
+                onclick="respondReconsider()"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300"
+              >
+                💭 Tớ sẽ suy nghĩ
+              </button>
+              <button
+                onclick="respondNo()"
+                class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300"
+              >
+                😔 Tớ chắc không tới được
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div
+          class="bg-gradient-to-r from-purple-100 to-pink-100 p-4 text-center"
+        >
+          <p class="text-gray-600 text-sm">
+            💝 Được tạo với tình yêu và sự háo hức 💝
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
